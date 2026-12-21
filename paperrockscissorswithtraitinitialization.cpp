@@ -59,11 +59,10 @@ std::string ribi::prswt::ToStr(const Initialization initialization) noexcept
   {
     case Initialization::random: return "random";
     case Initialization::vertical_bands: return "vertical_bands";
-    case Initialization::monomorph: return "monomorph";
-    default: assert(!"Should not get here");
+    case Initialization::monomorph: break;
   }
-  assert(!"Should not get here");
-  throw std::logic_error("ribi::prswt::ToStr: unknown value of initialization");
+  assert(initialization == Initialization::monomorph);
+  return "monomorph";
 }
 
 ribi::prswt::Initialization ribi::prswt::ToInitialization(const std::string& s)

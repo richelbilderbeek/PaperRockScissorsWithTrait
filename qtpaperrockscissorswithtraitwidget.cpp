@@ -75,10 +75,7 @@ void QtPaperRockScissorsWithTraitWidget::OnTimer()
 void QtPaperRockScissorsWithTraitWidget::paintEvent(QPaintEvent *)
 {
   QPainter painter(this);
-  painter.drawPixmap(
-    this->rect(),
-    m_pixmap
-  );
+  painter.drawPixmap(this->rect(), m_pixmap);
 }
 
 void QtPaperRockScissorsWithTraitWidget::SetAll(
@@ -108,8 +105,8 @@ QRgb QtPaperRockScissorsWithTraitWidget::ToRgb(const ribi::PaperRockScissors prs
   {
     case Prs::paper: return qRgb(0,0,brightness);
     case Prs::rock: return qRgb(brightness,0,0);
-    case Prs::scissors: return qRgb(0,brightness,0);
+    case Prs::scissors: break;
   }
-  assert(!"Should not get here");
-  throw std::logic_error("QtPaperRockScissorsWithTraitWidget::ToColor: unknown value of prs");
+  assert(prs == Prs::scissors);
+  return qRgb(0,brightness,0);
 }

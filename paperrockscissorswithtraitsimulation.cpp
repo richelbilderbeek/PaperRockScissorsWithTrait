@@ -65,7 +65,6 @@ void ribi::prswt::Simulation::Next()
         case 1: ++dx; break;
         case 2: ++dy; break;
         case 3: --dx; break;
-        default: assert(!"Should not get here");
       }
       auto& here = m_grid[y][x];
       const auto& neighbour = m_grid[(y+dy+height)%height][(x+dx+width)%width];
@@ -106,14 +105,10 @@ void ribi::prswt::Simulation::Next()
     assert(n_s >= 0);
     m_popsizes.push_back(std::make_tuple(n_p,n_r,n_s));
   }
-  m_mean_traits.push_back(
-    std::make_tuple(
-      sum_traits[Prs::paper   ] / static_cast<double>(tally_popsizes[Prs::paper   ]),
-      sum_traits[Prs::rock    ] / static_cast<double>(tally_popsizes[Prs::rock    ]),
-      sum_traits[Prs::scissors] / static_cast<double>(tally_popsizes[Prs::scissors])
-    )
-
-  );
+  const double mean_trait_paper{sum_traits[Prs::paper] / static_cast<double>(tally_popsizes[Prs::paper])};
+  const double mean_trait_rock{sum_traits[Prs::rock] / static_cast<double>(tally_popsizes[Prs::rock])};
+  const double mean_trait_scissors{sum_traits[Prs::scissors] / static_cast<double>(tally_popsizes[Prs::scissors])};
+  m_mean_traits.push_back(std::make_tuple(mean_trait_paper, mean_trait_rock, mean_trait_scissors));
   std::swap(m_grid,next);
 }
 
@@ -156,7 +151,6 @@ void ribi::prswt::Simulation::SetInitialization(const Initialization initializat
             case 0: prs = Prs::paper; break;
             case 1: prs = Prs::rock; break;
             case 2: prs = Prs::scissors; break;
-            default: assert(!"Should not get here");
           }
         }
         break;
@@ -167,14 +161,12 @@ void ribi::prswt::Simulation::SetInitialization(const Initialization initializat
             case 0: prs = Prs::paper; break;
             case 1: prs = Prs::rock; break;
             case 2: prs = Prs::scissors; break;
-            default: assert(!"Should not get here");
           }
         }
         break;
         case Initialization::monomorph:
           prs = Prs::paper;
         break;
-        default: assert(!"Should not get here");
       }
       m_grid[y].push_back(Individual(prs,0.0));
       ++tally[prs];

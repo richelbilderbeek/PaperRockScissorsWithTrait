@@ -1,7 +1,6 @@
 #include "qtpaperrockscissorswithtraitmaindialog.h"
 
 #include <cassert>
-#include <iostream>
 
 #include <qwt_plot_zoomer.h>
 #include <qwt_plot_grid.h>
@@ -18,15 +17,7 @@
 QtPaperRockScissorsWithTraitMainDialog::QtPaperRockScissorsWithTraitMainDialog(QWidget *parent) :
   ribi::QtHideAndShowDialog(parent),
   ui(new Ui::QtPaperRockScissorsWithTraitMainDialog),
-  m_widget{
-    new QtPaperRockScissorsWithTraitWidget(
-      600,
-      400,
-      ribi::prswt::Initialization::random,
-      42,
-      this
-    )
-  },
+  m_widget{new QtPaperRockScissorsWithTraitWidget(600, 400, ribi::prswt::Initialization::random, 42, this)},
   m_curve_popsizes_paper(new QwtPlotCurve),
   m_curve_popsizes_rock(new QwtPlotCurve),
   m_curve_popsizes_scissors(new QwtPlotCurve),
@@ -96,24 +87,10 @@ void QtPaperRockScissorsWithTraitMainDialog::OnAnyChange()
   using Init = ribi::prswt::Initialization;
   const std::string text{
    ui->box_initialization_type->currentText().toStdString()};
-  Init init = Init::random;
-  if (text == "Vertical bands")
-  {
-    init = Init::vertical_bands;
-  }
-  else if (text == "Random")
-  {
-    init = Init::random;
-  }
-  else if (text == "Monomorph")
-  {
-    init = Init::monomorph;
-  }
-  else
-  {
-    std::cerr << text << std::endl;
-    assert(!"Should not get here");
-  }
+  assert(text == "Vertical bands" || text == "Random" || text == "Monomorph");
+  const Init init = text == "Vertical bands" ? Init::vertical_bands
+    : text == "Monomorph" ? Init::monomorph
+    : Init::random;
 
   m_timeseries.clear();
   m_popsizes_paper.clear();
